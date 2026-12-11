@@ -162,7 +162,7 @@ canvas{display:block;border-radius:8px;box-shadow:0 0 0 2px #4a3a7a,0 0 40px #6a
 .titlecard .msheet .btn{margin:0;font-size:14px;padding:8px 12px}
 @keyframes mIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
 .titlecard #modesb.act,.titlecard .mdock button.act{background:#ffffff26}
-.titlecard .mdock{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff14}
+.titlecard .mdock{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff14}
 .titlecard .mdock button{position:relative;background:none;border:0;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;cursor:pointer}
 .titlecard .mdock button:hover{background:#ffffff12}
 .titlecard .mdock span{font-size:11px;font-weight:800;opacity:.85}
@@ -429,7 +429,7 @@ function rep(msg,src,line,col,stack){try{
   if(!/^https?:/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname))return;
   var k=msg+'|'+line;if(seen[k])return;seen[k]=1;sent++;
   var ctx={};try{var G=window.__dc&&window.__dc.G;ctx={floor:G&&G.wave,state:G&&G.state,duo:!!(G&&G.duo),w:innerWidth,h:innerHeight,dpr:devicePixelRatio,lang:(navigator.language||'').slice(0,5),app:!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()),up:Math.round(performance.now()/1000)};}catch(e){}
-  var body=JSON.stringify({msg:msg.slice(0,300),src:src.replace(/[?#].*$/,'').slice(0,200),line:line||0,col:col||0,stack:st.slice(0,2000),v:"0.10.1",ctx:ctx});
+  var body=JSON.stringify({msg:msg.slice(0,300),src:src.replace(/[?#].*$/,'').slice(0,200),line:line||0,col:col||0,stack:st.slice(0,2000),v:"0.10.2",ctx:ctx});
   var u='';if(!u)return;
   if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([body],{type:'text/plain'})))return;
   fetch(u,{method:'POST',body:body,keepalive:true,mode:'no-cors'}).catch(function(){});
@@ -538,7 +538,7 @@ function musicTick(){
     if(boss&&i%8===0) mnote(fq(0,.25),t,beat*6,'sawtooth',.03);
   }
 }
-const SET_KEY='ossSquad.settings', VERSION="0.10.1";
+const SET_KEY='ossSquad.settings', VERSION="0.10.2";
 const SET=(function(){let d={music:.8,sfx:1,shake:1,haptics:true,hd:true,hs:'chibi',ms:'chibi',ps:'chibi',df:'normal',fx:'calm'};try{Object.assign(d,JSON.parse(safeGet(SET_KEY)||'{}')||{})}catch(e){}
   if(!d.chibi1){ if(!d.hs||d.hs==='classic')d.hs='chibi'; if(!d.ms||d.ms==='painted')d.ms='chibi'; if(!d.ps||d.ps==='painted')d.ps='chibi'; d.chibi1=1; }
   try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&safeGet(SET_KEY)==null)d.shake=.3;}catch(e){} return d;})();
@@ -928,7 +928,7 @@ function newGame(daily,arcade,tut,replay){
     const un=(META.unlocked||KIND_LIST).filter(k=>KINDS[k]); const k2=['archer','mage','knight','rogue','cleric','bard','necro'].find(k=>un.includes(k)&&k!==G.duoK1)||'archer'; G.duoK2=k2;
     const h2=mkHero(k2,8,9); h2.pl=2; G.alt={party:[h2],dir:{x:-1,y:0},nextDir:null,dirQ:[],stun:0,justPort:0}; }
   startKit();
-  refreshSyn(true); if(tut){ const pc=(!replay&&SET.story!==false)?STORY.find(c=>c.at==='start'):null; if(pc){ G.sawPrologue=true; playStory(pc,()=>startTut(replay)); } else startTut(replay); } else startWave(); hud(true);
+  refreshSyn(true); if(tut){ const pc=(!replay&&SET.story!==false&&!storySeen('c0'))?STORY.find(c=>c.at==='start'):null; if(pc){ G.sawPrologue=true; playStory(pc,()=>startTut(replay)); } else startTut(replay); } else startWave(); hud(true);
 }
 // ---------- stats & gear ----------
 const STATS=[
@@ -1866,7 +1866,7 @@ const STORY_AUD={"c0":{"s":0.0,"e":42.489,"t":[0.0,8.292,18.933,28.973],"d":42.4
 const STORY_PT={"ch":{"c0":{"s":0.0,"e":26.7,"t":[0.0,5.27,11.93,18.99],"d":26.7,"f":"pt_story"},"c1":{"s":27.5,"e":54.88,"t":[0.0,10.17,17.69],"d":27.38,"f":"pt_story"},"c2":{"s":55.68,"e":80.28,"t":[0.0,6.83,15.85],"d":24.6,"f":"pt_story"},"c3":{"s":81.08,"e":101.08,"t":[0.0,7.19,14.17],"d":20.0,"f":"pt_story"},"c4":{"s":101.88,"e":122.26,"t":[0.0,6.97,13.51],"d":20.38,"f":"pt_story"},"c5":{"s":123.06,"e":157.34,"t":[0.0,11.61,21.17],"d":34.28,"f":"pt_story"},"c6":{"s":158.14,"e":181.42,"t":[0.0,6.97,17.03],"d":23.28,"f":"pt_story"},"c7":{"s":182.22,"e":202.6,"t":[0.0,8.21,14.25],"d":20.38,"f":"pt_story"},"c8":{"s":203.4,"e":254.98,"t":[0.0,14.41,34.27],"d":51.58,"f":"pt_story"},"c9":{"s":255.78,"e":275.48,"t":[0.0,6.51,13.09],"d":19.7,"f":"pt_story"},"c10":{"s":276.28,"e":304.88,"t":[0.0,9.69,16.67],"d":28.6,"f":"pt_story"}}};
 function storyUrl(k,ext){ if(ext==='webp'&&window.OSS_STORY&&OSS_STORY[k]) return OSS_STORY[k]; if(ext==='webp'&&window.OSS_ART&&OSS_ART.story&&OSS_ART.story[k]) return OSS_ART.story[k]; if(window.DC_LOCAL_STORY) return 'story/'+k+'.'+ext; const id=STORY_MAP[k+'.'+ext]; return id?STORY_CDN+id+'.'+ext:''; }
 function storySeen(id){ return (META.story||[]).includes(id); }
-function storyFor(w){ if(SET.story===false||!G||G.daily||G.tut) return null; const c=STORY.find(c=>c.at===(w===1?'start':w)); return c&&((c.at==='start'&&!G.resumed&&!G.sawPrologue)||!storySeen(c.id))?c:null; }
+function storyFor(w){ if(SET.story===false||!G||G.daily||G.tut) return null; const c=STORY.find(c=>c.at===(w===1?'start':w)); return c&&!storySeen(c.id)&&!(c.at==='start'&&(G.resumed||G.sawPrologue))?c:null; }
 // One shared, gesture-unlocked audio element for narration (and one for boss lines).
 // iPhones block audio that starts outside a tap; an element that already played once from a tap may play later on its own.
 const NARR=new Audio(); NARR.preload='auto'; let BVA=new Audio(); BVA.preload='auto';
@@ -3076,10 +3076,10 @@ function menu(){
   <div class="mrow"><button class="btn ${sv?'sec':'mbig'}" id="go">${sv?'New run':'Start'}</button><button class="btn sec" id="modesb">${uIco('m_arcade',22,'🎮')} Modes</button></div>
   <div class="msheet" id="mModes"><button class="btn sec" id="daily">${uIco('m_daily',22,'📅')} ${PTL()?'Superluta Diária':'Daily Superfight'}${dl?' (best '+dl+')':''}</button><button class="btn sec" id="arcb">${uIco('m_arcade',22,'🕹️')} Arcade${bestA?' (best '+bestA+')':''}</button><button class="btn sec" id="duob">${uIco('m_tag',22,'🔁')} Tag Team</button><button class="btn sec" id="kidb">${uIco('m_kids',22,'🧒')} Kids Mode: ${SET.kids?'ON':'OFF'}</button></div>
   <div class="msheet" id="mMore"><button class="btn sec" id="setb">${uIco('m_settings',22,'⚙️')} Settings</button><button class="btn sec" id="hlp">${uIco('m_help',22,'❓')} Help</button><button class="btn sec" id="rvb">${uIco('m_review',22,'⭐')} Reviews</button>${GS.p()?'<button class="btn sec" id="gsb">'+uIco('m_ranks',22,'🥇')+' Ranks</button>':''}</div>
-  <div class="mdock"><button id="qstb">${uIco('m_quests',30,'📜')}<span>Quests</span>${QC<3?'<i class="mbadge">'+QC+'/3</i>':''}</button><button id="shop">${uIco('m_camp',30,'🥋')}<span>${PTL()?'Academia':'Academy'}</span></button><button id="achb">${uIco('m_trophy',30,'🏆')}<span>Trophies</span></button><button id="cdxb">${uIco('m_codex',30,'📖')}<span>Codex</span></button><button id="moreb"><b class="mdots">•••</b><span>More</span></button></div></div>`);
+  <div class="mdock"><button id="qstb">${uIco('m_quests',30,'📜')}<span>Quests</span>${QC<3?'<i class="mbadge">'+QC+'/3</i>':''}</button><button id="shop">${uIco('m_camp',30,'🥋')}<span>${PTL()?'Academia':'Academy'}</span></button><button id="achb">${uIco('m_trophy',30,'🏆')}<span>Trophies</span></button><button id="stryb"><b style="font-size:26px;line-height:30px">🎬</b><span>${PTL()?'História':'Story'}</span></button><button id="cdxb">${uIco('m_codex',30,'📖')}<span>Codex</span></button><button id="moreb"><b class="mdots">•••</b><span>More</span></button></div></div>`);
   if($('cont'))$('cont').onclick=()=>{initAudio();hideOverlay();resumeRun();};
   $('go').onclick=()=>{ if(!sv){launch(false);return;} showOverlay(`<div class="card"><h2>Start a new run?</h2><p>This replaces your saved run (Level ${sv.wave+1}). Your coins, camp upgrades, grapplers and Codex are kept.</p><button class="btn" id="nrYes">Yes, new run</button> <button class="btn sec" id="nrNo">Keep my run</button></div>`);$('nrNo').onclick=menu;$('nrYes').onclick=()=>{try{localStorage.removeItem(SAVE_KEY);}catch(e){}launch(false);}; };
-  $('cdxb').onclick=()=>showCodex(menu); $('rvb').onclick=()=>showReviews(menu); $('kidb').onclick=()=>{SET.kids=!SET.kids;saveSet();menu();}; $('qstb').onclick=()=>showQuests(menu);
+  $('cdxb').onclick=()=>showCodex(menu); if($('stryb')) $('stryb').onclick=()=>{ CDXT='story'; showCodex(menu); }; $('rvb').onclick=()=>showReviews(menu); $('kidb').onclick=()=>{SET.kids=!SET.kids;saveSet();menu();}; $('qstb').onclick=()=>showQuests(menu);
   $('daily').onclick=()=>launch(true);
   const tagGo=()=>{ const go=()=>{ showOverlay(`<div class="card" style="max-width:380px"><h2>🔁 ${PTL()?'Revezamento':'Tag Team'}</h2><p>${PTL()?'Dois jogadores, um aparelho. Vocês se revezam a cada round com o mesmo grupo de heróis.':'Two players, one device. Take turns every round with the same crew of grapplers.'}</p><p>🔵 ${PTL()?'Jogador 1 joga os rounds ímpares':'Player 1 plays the odd rounds'}<br>🩷 ${PTL()?'Jogador 2 joga os rounds pares':'Player 2 plays the even rounds'}</p><p style="font-size:13px;opacity:.85">${PTL()?'Cada um tem seu placar. Quem fizer mais pontos vence! Partidas em dupla não ficam salvas.':"Each player gets their own score. Most points wins! Tag Team runs aren't saved."}</p><button class="btn" id="tagGo">${PTL()?'Vamos lá!':"Let's go!"}</button> <button class="btn sec" id="tagBack">${PTL()?'Voltar':'Back'}</button></div>`); $('tagGo').onclick=()=>{ TAG_NEXT=true; initAudio(); hideOverlay(); newGame(false,false); }; $('tagBack').onclick=menu; }; if(!sv){go();return;} showOverlay(`<div class="card"><h2>🔁 Tag Team</h2><p>This replaces your saved run (Level ${sv.wave+1}).</p><button class="btn" id="tgY">Start Tag Team</button> <button class="btn sec" id="tgN">Keep my run</button></div>`); $('tgY').onclick=go; $('tgN').onclick=menu; };
   $('duob').onclick=tagGo; // Duo (split controls) is parked for now; Tag Team works on every device.
