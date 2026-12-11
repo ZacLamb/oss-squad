@@ -149,3 +149,27 @@ function ossMusTick(){ if(!AC||!window.OSS_MUSIC) return false; const M=OSS_MUS;
   if(M.cur!==k&&M.buf[k]) ossMusPlay(k);
   return !!M.src||!!M.buf[k]; }
 ['pointerdown','keydown','touchstart'].forEach(t=>window.addEventListener(t,function ossFirstTap(){ try{ if(!AC&&!muted) initAudio(); else if(AC&&AC.state==='suspended') AC.resume(); }catch(_){} },{passive:true}));
+
+// ---- full screen: Android/desktop use the Fullscreen API; iPhone needs Add to Home Screen ----
+const OSS_IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const OSS_STANDALONE=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+const OSS_FS_OK=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const ossIsFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+let ossFsUserOff=false, ossFsMine=false;
+function ossFSEnter(){ const d=document.documentElement; try{ const p=(d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen&&d.webkitRequestFullscreen()); ossFsMine=true; if(p&&p.catch) p.catch(()=>{ossFsMine=false;}); }catch(_){} }
+function ossFSExit(){ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(_){} }
+function ossFS(){ if(OSS_FS_OK()){ if(ossIsFS()){ ossFsUserOff=true; ossFSExit(); } else { ossFsUserOff=false; ossFSEnter(); } setTimeout(ossFsLabel,300); } else ossHomeTip(); }
+function ossFsLabel(){ const b=document.getElementById('fsb'); if(b) b.textContent=ossFsBtnText(); }
+function ossFsBtnText(){ if(OSS_STANDALONE()) return ''; if(!OSS_FS_OK()) return PTX('📲 Full screen','📲 Tela cheia'); return ossIsFS()?PTX('🗗 Exit full screen','🗗 Sair da tela cheia'):PTX('⛶ Full screen','⛶ Tela cheia'); }
+function ossFsBtn(){ const t=ossFsBtnText(); return t?` <button class="btn sec" id="fsb">${t}</button>`:''; }
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{ if(!ossIsFS()&&ossFsMine){ ossFsMine=false; ossFsUserOff=true; } setTimeout(()=>{ try{ resize(); }catch(_){} },120); ossFsLabel(); }));
+document.addEventListener('click',e=>{ if(e.target&&e.target.closest&&e.target.closest('#fsb')){ e.preventDefault(); ossFS(); } });
+// a tap during a run on a phone goes full screen (a tap is the gesture browsers require), unless the player left full screen
+window.addEventListener('pointerup',()=>{ try{ if(SET.fs===false||ossFsUserOff||!OSS_FS_OK()||ossIsFS()||OSS_STANDALONE()) return; if(!matchMedia('(pointer: coarse)').matches) return; if(G&&G.state==='play') ossFSEnter(); }catch(_){} },{passive:true});
+function ossHomeTip(){ const P=PTL();
+  showOverlay(`<div class="card" style="max-width:380px"><h2>📲 ${P?'Tela cheia no iPhone':'Full screen on iPhone'}</h2>
+  <p>${P?'O Safari do iPhone não deixa sites ocuparem a tela toda. Instale o jogo na tela inicial e ele abre em tela cheia, como um app:':'iPhone Safari doesn’t let websites go full screen. Add the game to your Home Screen and it opens full screen, like an app:'}</p>
+  <ol style="text-align:left;line-height:1.7"><li>${P?'Toque no botão <b>Compartilhar</b> ⬆️ do Safari':'Tap Safari’s <b>Share</b> button ⬆️'}</li><li>${P?'Escolha <b>Adicionar à Tela de Início</b> ➕':'Choose <b>Add to Home Screen</b> ➕'}</li><li>${P?'Abra o Oss! Squad pelo ícone novo 🥋':'Open Oss! Squad from the new icon 🥋'}</li></ol>
+  <p style="opacity:.8;font-size:13px">${P?'Atenção: o iPhone guarda o progresso do app da tela inicial separado do Safari, então ele começa do zero.':'Heads up: iPhone keeps the Home Screen app’s save separate from Safari, so it starts fresh.'}</p><button class="btn" id="htok">OK</button></div>`);
+  $('htok').onclick=()=>{ if(G&&G.state==='play'&&G.paused){ togglePause(); togglePause(); } else menu(); }; }
+function ossHomeHint(){ try{ if(!OSS_IOS||OSS_STANDALONE()||localStorage.getItem('ossHomeHint')) return; localStorage.setItem('ossHomeHint','1'); setTimeout(()=>{ if(G&&G.state==='play') G.banner={text:PTX('📲 Want full screen?','📲 Quer tela cheia?'),sub:PTX('Pause → Full screen to see how','Pause → Tela cheia para ver como'),t:3.2,col:'#7fe6d8'}; },4500); }catch(_){} }

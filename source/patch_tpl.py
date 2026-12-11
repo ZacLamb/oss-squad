@@ -613,6 +613,10 @@ rep("const pc=(!replay&&SET.story!==false)?STORY.find(c=>c.at==='start'):null;",
 rep("<button id=\"cdxb\">${uIco('m_codex',30,'📖')}<span>Codex</span></button>", "<button id=\"stryb\"><b style=\"font-size:26px;line-height:30px\">🎬</b><span>${PTL()?'História':'Story'}</span></button><button id=\"cdxb\">${uIco('m_codex',30,'📖')}<span>Codex</span></button>")
 rep("$('cdxb').onclick=()=>showCodex(menu);", "$('cdxb').onclick=()=>showCodex(menu); if($('stryb')) $('stryb').onclick=()=>{ CDXT='story'; showCodex(menu); };")
 rep(".mdock{display:grid;grid-template-columns:repeat(5,1fr);", ".mdock{display:grid;grid-template-columns:repeat(6,1fr);")
+# ---------- 33. Full screen: pause-menu button, auto on tap in a run (Android), iPhone Home Screen guide ----------
+rep('<button class="btn sec" id="twr">🏰 Circuit</button>', '<button class="btn sec" id="twr">🏰 Circuit</button>${ossFsBtn()}')
+rep("<h1>Paused</h1><p>Wave ${G.wave}", "<h1>Paused</h1><p>Round ${G.wave}",2)
+rep("  G.phase='fight'; try{ ossRoundStart(", "  G.phase='fight'; try{ if(G.wave===1) ossHomeHint(); }catch(_){} try{ ossRoundStart(")
 rep('window.__dc={camp:','window.__dc={tagTeam:(e,st)=>tagTeam(e,st),beltLv:()=>beltLv(),legacyHall:b=>legacyHall(b),towerWin0:()=>towerWin0(),get MUT(){return MUT},startWave:()=>startWave(),camp:')
 open(DST + '/story/index_tpl.html', 'w').write(s)
 print('template patched', len(s)//1024, 'KB')
