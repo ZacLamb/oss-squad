@@ -4,5 +4,19 @@
  "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/d70b0732-7953-4e09-a530-2e6f413f98d6.js",
  "belt": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/df4c8c95-2bd5-4420-9577-7deb64fe7327.js",
  "fun": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/48e48f9a-d6ef-4f33-b7a6-27d05ca3bfdf.js",
- "fx": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/19a45118-ccc4-40ea-850e-b49b0fc50fda.js"
+ "fx": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/19a45118-ccc4-40ea-850e-b49b0fc50fda.js",
+ "music": {
+  "gym0": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/ecab69c5-4f5a-476d-8747-231c0dd6c9c1.mp3",
+  "gym1": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/ec5cda1f-9b8d-4ad6-b8b5-4f2fe7bb238c.mp3",
+  "gym2": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/622cb1d4-a254-4aad-9b25-cb053d24143b.mp3",
+  "gym3": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/e6261d6d-8532-4d08-ac2d-f60a9ac20c5f.mp3",
+  "gym4": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/9e0a3619-acbb-4801-aa2c-e72b9b9db03c.mp3",
+  "gym5": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/72c943ad-8c19-47d1-9d42-9b03192c146d.mp3",
+  "gym6": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/a19efc8a-3095-4f4a-bda8-d6b02a4e766d.mp3",
+  "gym7": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/48e84211-09b6-41e4-8d4d-618027ca603b.mp3",
+  "gym8": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/8ac585d4-1b79-457b-9047-19586b7877dc.mp3",
+  "menu": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/e1163a14-30ef-4a0c-8890-340218070ef8.mp3",
+  "champ": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/f9e24f45-2b49-4dcf-918b-c31ec0ddec06.mp3",
+  "final": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EmROCl8evT8aLsxpJaXd5oq6pI/f1414083-5ebe-4581-b1b9-59d1b43b8cc9.mp3"
+ }
 }

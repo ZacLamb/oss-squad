@@ -577,6 +577,8 @@ rep("""ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(180,255,160,
 rre(r"const BOSS_NAMES=\[[^\]]*\]", "const BOSS_NAMES="+__import__('json').dumps(['GORDO RYEMAN, THE PRESSURE KING', 'CRAIG BONES, THE LEGLOCK TRICKSTER', 'FYODOR EMELIANVIL, THE IRON SAMBIST', 'JORDAN BURROWSTONE, THE OLYMPIC WRESTLER', 'MARCELO GRACIAS, THE BUTTERFLY MASTER', 'ROGER GRACIOUS, THE GI GRANDMASTER', 'MIKEY MOZZARELLA, DARTH LINGUINE', 'PROFESSOR DANA-HAIR, THE RASH GUARD PROFESSOR', 'EDDIE BRAVE, THE RUBBER GUARD REBEL', 'THE MASKED CHAMPION']))
 # ---------- 31. Fun pack: finishes, ref + crowd, Daily Superfight, rolling combos, gym events, your gym + pet, grudges, instructionals ----------
 _FUN=open(DST+'/content/fun.js').read()
+rep("  musicTick();", "  if(!(window.__ossMT=(()=>{try{return ossMusTick();}catch(_){return false;}})())) musicTick();")
+if _U.get('music'): _FUN='window.OSS_MUSIC='+__import__('json').dumps(_U['music'])+';\n'+_FUN
 rep("if(ok){h.skillCd=SK.cd*h.skillCdM;h.atk=.2;", "if(ok){h.skillCd=SK.cd*h.skillCdM;h.atk=.2; try{ossCutIn(h,SK);}catch(_){}")
 if _U.get('fx'): rep('L("'+STORY_URL+'");', 'L("'+STORY_URL+'");\nL("'+_U['fx']+'");')
 if _U.get('fun'): rep('L("'+STORY_URL+'");', 'L("'+STORY_URL+'");\nL("'+_U['fun']+'");')

@@ -129,3 +129,22 @@ async function ossSfShare(btn){ const txt=ossSfText(), url=siteUrl(); const done
     if(navigator.clipboard) navigator.clipboard.writeText(txt+(url?'\n'+url:'')).then(()=>done(PTX('✅ Copied + saved!','✅ Copiado + salvo!')),()=>done('✅')); }catch(_){} }
 function ossSfPanel(){ if(!G||!G.daily) return ''; return `<div class="sfcard"><div class="sfl">${ossSfLine()}</div><button class="btn" id="sfShare">📣 ${PTX('Share my Superfight','Compartilhar minha Superluta')}</button></div>`; }
 window.__ossFun={ossCutIn,ossFinCheck,ossFinTap,ossEvStart,ossGrudgeSpawn,ossDropInstr,ossGymShop,ossSfPanel,ossSfCard,ossOnKill,get G(){return G;},get META(){return META;},setATK:k=>{ATK=k;}};
+
+// ---- recorded music: one loop per gym + menu, champion fight and finale, crossfaded through MUSG ----
+const OSS_MUS={cur:null,src:null,gain:null,buf:{},loading:{},failed:{}};
+function ossMusUrl(k){ return window.OSS_MUSIC&&OSS_MUSIC[k]; }
+function ossMusLoad(k){ const u=ossMusUrl(k); if(!u||OSS_MUS.buf[k]||OSS_MUS.loading[k]||OSS_MUS.failed[k]||!AC) return;
+  OSS_MUS.loading[k]=1; fetch(u).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej))).then(b=>{ OSS_MUS.buf[k]=b; OSS_MUS.loading[k]=0; }).catch(()=>{ OSS_MUS.failed[k]=1; OSS_MUS.loading[k]=0; }); }
+function ossMusKey(){ if(!G||G.state!=='play') return 'menu'; const boss=G.enemies&&G.enemies.some(e=>e.type==='boss'&&!e.dead);
+  if(boss) return G.wave>=50?'final':'champ'; return 'gym'+(G.wave===50?8:biomeIdx(G.wave)); }
+function ossMusPlay(k){ const M=OSS_MUS, t=AC.currentTime;
+  if(M.src){ const g=M.gain, s=M.src; try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value,t); g.gain.linearRampToValueAtTime(0,t+1.2); s.stop(t+1.3); }catch(_){} }
+  M.cur=k; M.src=null; M.gain=null; const b=M.buf[k]; if(!b) return;
+  const s=AC.createBufferSource(); s.buffer=b; s.loop=true; const g=AC.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.55,t+1.2); s.connect(g); g.connect(MUSG||AC.destination); s.start(t); M.src=s; M.gain=g; }
+function ossMusTick(){ if(!AC||!window.OSS_MUSIC) return false; const M=OSS_MUS;
+  if(muted||musicOff){ if(M.src) ossMusPlay(null); return true; }
+  const k=ossMusKey(); ossMusLoad(k); ossMusLoad('menu'); if(G&&G.state==='play'){ ossMusLoad('champ'); }
+  const quiet=G&&G.state==='play'&&(G.paused||G.choosing)&&!STY;
+  if(M.gain){ try{ M.gain.gain.setTargetAtTime(quiet?.22:.55,AC.currentTime,.3); }catch(_){} }
+  if(M.cur!==k&&M.buf[k]) ossMusPlay(k);
+  return !!M.src||!!M.buf[k]; }
