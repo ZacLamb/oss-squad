@@ -148,3 +148,4 @@ function ossMusTick(){ if(!AC||!window.OSS_MUSIC) return false; const M=OSS_MUS;
   if(M.gain){ try{ M.gain.gain.setTargetAtTime(quiet?.22:.55,AC.currentTime,.3); }catch(_){} }
   if(M.cur!==k&&M.buf[k]) ossMusPlay(k);
   return !!M.src||!!M.buf[k]; }
+['pointerdown','keydown','touchstart'].forEach(t=>window.addEventListener(t,function ossFirstTap(){ try{ if(!AC&&!muted) initAudio(); else if(AC&&AC.state==='suspended') AC.resume(); }catch(_){} },{passive:true}));
